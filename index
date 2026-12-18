@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <link rel="canonical" href="https://twostrangers.bd/">
+  <meta name="build" content="5f21305, 2026-12-18 16:13 UTC">
+  <meta name="description" content="Chat with one random stranger from anywhere in the world. Text only, no signup, Bangla or English.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://twostrangers.bd/">
+  <meta property="og:site_name" content="Two Strangers">
+  <meta property="og:title" content="Two Strangers: talk to one random stranger">
+  <meta property="og:description" content="Text only. No signup. Type in Bangla or English.">
+  <meta property="og:image" content="https://twostrangers.bd/assets/img/share.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two Strangers logo on green, with the text Talk to one random stranger">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eef5f1">
+  <link rel="preload" href="assets/fonts/noto-sans-bengali.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Two Strangers: chat with a random stranger</title>
+  <script src="assets/js/theme-init.js?v=21"></script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css?v=61">
+</head>
+<body>
+
+  <!-- Shown instead of the home page to a banned visitor -->
+  <section id="screen-chance" class="screen screen-banned" aria-labelledby="chance-title" hidden>
+    <div class="banned card chance">
+      <div class="chance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+      <p class="brand">Two Strangers</p>
+      <h1 id="chance-title">Your chat was stopped</h1>
+      <p class="lead">This is a warning, not a ban. Your last chat ended because of the message below.</p>
+      <div class="chance-msg" id="chance-box" hidden>
+        <span>Your message</span>
+        <p id="chance-msg"></p>
+      </div>
+      <div class="banned-why chance-why">
+        <span>Why</span>
+        <b id="chance-why-t"></b>
+        <p id="chance-why-d"></p>
+      </div>
+      <p class="chance-next"><b>This is your one warning.</b> If it happens again in the next 30 days, this phone will be banned.</p>
+      <div class="banned-btns">
+        <button type="button" class="btn btn-primary banned-btn" id="chance-go">I understand, I will be careful</button>
+        <button type="button" class="btn btn-ghost banned-btn" id="chance-home">Go to home</button>
+      </div>
+      <p class="fine"><a href="/terms#rules">Read the community rules</a></p>
+    </div>
+  </section>
+  <section id="screen-banned" class="screen screen-banned" aria-labelledby="banned-title" hidden>
+    <div class="banned card">
+      <div class="banned-dots" aria-hidden="true"><span class="bd bd-a"></span><span class="bd-gap"></span><span class="bd bd-b"></span></div>
+      <p class="brand">Two Strangers</p>
+      <h1 id="banned-title">You can't chat right now</h1>
+      <p class="lead" id="banned-lead">This device was banned for breaking the community rules.</p>
+      <div class="banned-why" id="banned-why" hidden>
+        <span>Why you were banned</span>
+        <b id="banned-why-t"></b>
+        <p id="banned-why-d"></p>
+        <div class="banned-words" id="banned-words" hidden><span>Words you used that broke the rules</span><p id="banned-words-l"></p></div>
+        <small id="banned-why-w"></small>
+      </div>
+      <div class="banned-chips" id="banned-chips" role="timer" aria-live="off">
+        <div class="banned-chip"><b id="bn-d">00</b><span>Days</span></div>
+        <div class="banned-chip"><b id="bn-h">00</b><span>Hours</span></div>
+        <div class="banned-chip"><b id="bn-m">00</b><span>Min</span></div>
+        <div class="banned-chip"><b id="bn-s">00</b><span>Sec</span></div>
+      </div>
+      <p class="banned-ends" id="banned-ends"></p>
+      <p class="banned-forever" id="banned-forever" hidden>This ban does not end.</p>
+      <div class="banned-id" id="banned-id" hidden>
+        <span>Your Ban ID</span>
+        <b id="banned-code"></b>
+        <small>It is sent with your appeal automatically. No need to email us.</small>
+      </div>
+      <div class="banned-details" id="banned-details" hidden>
+        <b>Details about your ban</b>
+        <p id="banned-details-t"></p>
+      </div>
+      <div class="banned-btns">
+        <button type="button" class="btn btn-primary banned-btn" id="banned-again" hidden>Start chatting again</button>
+        <button type="button" class="btn btn-primary banned-btn" id="banned-help" aria-expanded="false" aria-controls="banned-appeal">Think this is a mistake? Appeal here</button>
+        <a class="btn btn-ghost banned-btn" id="banned-rules" href="/terms#rules">Read the community rules</a>
+      </div>
+      <form class="banned-appeal" id="banned-appeal" hidden>
+        <label for="appeal-text">Tell us why you think this ban is a mistake</label>
+        <textarea id="appeal-text" maxlength="1000" rows="4" required placeholder="What happened in the chat? Please be honest and polite."></textarea>
+        <div class="appeal-row"><small id="appeal-count">0 / 1000</small><button type="submit" class="btn btn-primary" id="appeal-send">Send appeal</button></div>
+        <p class="appeal-msg" id="appeal-msg" role="status"></p>
+        <p class="fine">We read every appeal. Your Ban ID is sent with it, nothing else about you.</p>
+      </form>
+      <p class="banned-status" id="banned-status" role="status" hidden></p>
+      <p class="fine">Everyone deserves a safe chat. Please be kind when you come back.</p>
+    </div>
+  </section>
+
+  <!-- Screen 1: landing -->
+  <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
+    <div class="top-bar">
+      <button type="button" class="icon-btn fr-btn" id="fr-open" aria-haspopup="dialog" aria-label="Your friends" title="Your friends">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5.4"/></svg>
+        <i class="fr-badge" id="fr-badge" hidden></i>
+      </button>
+      <button type="button" class="icon-btn fr-btn" id="sv-open" aria-haspopup="dialog" aria-label="Saved chats" title="Saved chats" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>
+        <i class="fr-badge sv-badge" id="sv-badge" hidden></i>
+      </button>
+      <button type="button" class="icon-btn theme-btn" aria-label="Switch to dark mode" title="Dark or light mode">
+        <svg class="ico-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="fr-slot" id="fr-home-slot"></div>
+    <div class="home-inner card">
+      <div class="home-new" id="home-new" hidden><a href="/updates" id="home-new-link"><span class="home-new-tag">New</span><span id="home-new-text">See what's new</span></a><button type="button" class="home-new-x" id="home-new-x" aria-label="Close"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+      <div class="logo" aria-hidden="true"><span class="dot dot-a"></span><span class="dot dot-b"></span></div>
+      <p class="brand">Two Strangers</p>
+      <h1 id="home-title">Talk to one random stranger.</h1>
+      <p class="lead">Text only. No signup.</p>
+      <p class="home-notice" id="home-notice" role="status" hidden></p>
+      <p class="home-online" id="home-online" hidden><i aria-hidden="true"></i><b id="home-online-count">0</b> <span id="home-online-word">strangers online now</span></p>
+      <div class="start-group" id="start-group">
+        <button type="button" class="start-main" id="start-btn"><span class="start-label">Start chatting</span><span class="start-spin" aria-hidden="true"></span></button>
+        <button type="button" class="start-arrow" id="start-arrow" tabindex="-1" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="promise">
+        <p class="promise-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Zero history</p>
+        <ul class="promise-list">
+          <li>No signup, no profile</li>
+          <li>Chats are temporary</li>
+          <li>Deleted when you leave</li>
+        </ul>
+        <p class="fine">We keep no chat history: a chat is deleted as soon as you both leave it. Only a reported chat is kept, for safety review. You must be 18 or older to use this site.</p>
+      </div>
+    </div>
+    <footer class="foot"><a href="/help">Help</a> &middot; <a href="/feedback">Feedback</a> &middot; <a href="/updates">Updates</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a></footer>
+  </section>
+
+  <!-- Screen 2: 18+ confirmation and rules (fits one phone screen) -->
+  <section id="screen-gate" class="screen screen-gate" aria-labelledby="gate-title" hidden>
+    <div class="gate-inner">
+      <div class="gate-top">
+        <button type="button" class="icon-btn" data-go="home" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 id="gate-title">Before you start</h2>
+      </div>
+      <ul class="rules card">
+        <li><b>Age 18</b> You must be 18 or older. If you are younger, please leave.</li>
+        <li><b>Respect</b> <span>No harassment, threats, bullying or <a href="/respect" target="_blank" rel="noopener">hate</a>.</span></li>
+        <li><b>Clean</b> No sexual content. Do not send or ask for it.</li>
+        <li><b>Private</b> No phone numbers, links or social media.</li>
+        <li><b>No ads</b> No promoting, selling or scams. Nothing illegal.</li>
+        <li id="rule-ai"><b>Humans only</b> <span>No bots or <a href="/terms#ai" target="_blank" rel="noopener">AI agents</a> chatting for you.</span></li>
+        <li><b>Report</b> Report rule breakers. We review and ban them.</li>
+      </ul>
+      <p class="note">Chats are deleted when they end. Reported chats are saved so we can review them.</p>
+      <form id="gate-form" class="gate-form">
+        <fieldset class="scope card" id="scope">
+          <legend>Who do you want to meet?</legend>
+          <div class="scope-opts">
+            <label class="scope-opt"><input type="radio" name="scope" value="all" checked><span><i aria-hidden="true">🌍</i> Worldwide</span></label>
+            <label class="scope-opt"><input type="radio" name="scope" value="bd"><span><i aria-hidden="true">🇧🇩</i> Only Bangladesh</span></label>
+          </div>
+          <button type="button" class="it-open" id="it-open" aria-haspopup="dialog"><span class="it-ico" aria-hidden="true">✨</span><span class="it-txt"><b class="it-open-l">Match by interests</b><span class="it-sum" id="it-sum">Meet people who like what you like</span></span><span class="it-go" id="it-go">Add</span></button>
+        </fieldset>
+        <label class="check card"><input type="checkbox" id="chk-agree" required>
+          <span>I am <b>18 or older</b> and agree to the rules, <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+        <div id="bot-check" class="bot-check" hidden></div>
+        <div id="bot-help" class="bot-help" role="alert" hidden>
+          <p><b>Cloudflare could not check this browser.</b> This often happens with an ad blocker, a VPN, data saver or the Facebook app browser.</p>
+          <div class="bot-help-btns"><button type="button" class="btn btn-primary" id="bot-retry">Try again</button><button type="button" class="btn btn-ghost" id="bot-skip" hidden>Continue anyway</button></div>
+          <p class="bot-help-tip" id="bot-skip-note" hidden>If you continue, the site may ask again later if your typing looks like a bot. Tip: open twostrangers.bd in Chrome or Safari.</p>
+        </div>
+        <p id="gate-error" class="gate-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="gate-submit" disabled>Start chatting</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Screen 3: chat -->
+  <section id="screen-chat" class="screen screen-chat" aria-label="Chat" hidden>
+    <header class="chat-head card">
+      <div class="logo logo-sm" aria-hidden="true"><span class="dot dot-a"></span><span class="dot dot-b"></span></div>
+      <div class="head-text">
+        <p class="status" id="status" role="status" aria-live="polite">Looking for a stranger...</p>
+        <span class="head-sub"><span class="peer-cc" id="peer-cc" hidden></span><span class="online" id="online" hidden><i aria-hidden="true"></i><b id="online-count">0</b> online</span></span>
+      </div>
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="chat-menu" aria-label="Chat options">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </button>
+        <div class="menu card" id="chat-menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="btn-end"><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span class="mi-label">Cancel search</span></button>
+          <button type="button" role="menuitem" class="danger" id="btn-report" disabled><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span class="mi-label">Report stranger</span></button>
+          <button type="button" role="menuitem" class="danger" id="btn-block" disabled><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span class="mi-label">Block stranger</span></button>
+          <button type="button" role="menuitem" id="btn-keep" disabled><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg><span class="mi-label">Save chat on this phone</span></button>
+          <button type="button" role="menuitem" id="btn-save" disabled hidden><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span class="mi-label">Save chat as picture</span></button>
+          <hr>
+          <button type="button" role="menuitem" id="sound-btn" aria-pressed="true"><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="sound-off" d="M16 9l5 6M21 9l-5 6"/></svg><span class="mi-label">Sound: on</span></button>
+          <button type="button" role="menuitemcheckbox" class="theme-btn theme-switch" aria-checked="false"><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="mi-label">Dark mode</span><span class="switch" aria-hidden="true"><i></i></span></button>
+          <button type="button" role="menuitemcheckbox" class="theme-switch" id="notify-btn" aria-checked="false" hidden><svg class="mi-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="mi-label">Message alerts</span><span class="switch" aria-hidden="true"><i></i></span></button>
+        </div>
+      </div>
+    </header>
+
+    <p class="net-banner" id="net-banner" role="status" aria-live="polite" hidden></p>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <div class="typing" id="typing" hidden><span></span><span></span><span></span> <em>Stranger is typing</em></div>
+
+    <p class="composer-warn" id="composer-warn" role="alert" hidden></p>
+    <div class="reply-bar" id="reply-bar" hidden>
+      <div class="rb-txt"><b id="reply-who"></b><span id="reply-text"></span></div>
+      <button type="button" id="reply-x" aria-label="Cancel reply" title="Cancel reply (Esc)">&times;</button>
+    </div>
+    <form class="composer card" id="composer" autocomplete="off">
+      <button type="button" class="next-btn" id="btn-next" disabled aria-label="Next stranger" title="Next stranger (Esc twice)">Next</button>
+      <textarea id="msg-input" rows="1" maxlength="500" placeholder="Type a message" aria-label="Message" autocapitalize="sentences" enterkeyhint="send" disabled></textarea>
+      <button type="submit" class="send" id="send-btn" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l0 6.6L15 12 3 13.9z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Report dialog: one tap reports, ends the chat and finds someone new -->
+  <dialog id="dlg-report" class="dlg" aria-labelledby="report-title">
+    <form method="dialog" id="report-form">
+      <h3 id="report-title">Report and next</h3>
+      <p>Pick a reason. The chat ends, the recent messages are sent to us for review, and we find you someone new.</p>
+      <p class="dlg-note">A person checks every report. False or revenge reports can lead to a warning or a ban.</p>
+      <div class="report-picks">
+        <button type="submit" class="pick" value="spam"><span class="pick-ico" aria-hidden="true">&#128226;</span><span><b>Spam, ads or selling</b><small>Promoting, scams, links</small></span></button>
+        <button type="submit" class="pick" value="bot"><span class="pick-ico" aria-hidden="true">&#129302;</span><span><b>Bot or AI</b><small>Not a real person, answers like an AI app</small></span></button>
+        <button type="submit" class="pick" value="harassment"><span class="pick-ico" aria-hidden="true">&#9888;&#65039;</span><span><b>Abuse or harassment</b><small>Threats, insults, sexual or hateful messages</small></span></button>
+        <button type="submit" class="pick pick-red" value="underage"><span class="pick-ico" aria-hidden="true">&#128680;</span><span><b>Underage or unsafe</b><small>Seems under 18, or someone may be in danger</small></span></button>
+      </div>
+      <div class="dlg-buttons">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Block dialog -->
+  <dialog id="dlg-it" class="fr-sheet it-sheet" aria-labelledby="it-title">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="it-title">Match by interests</h2>
+    <p class="it-lead">Pick at least 3. We look for someone who shares them. If nobody does within a few seconds, you meet anyone.</p>
+    <div class="it-sec">
+      <label for="it-uni-q" class="it-label">University <small>(optional)</small></label>
+      <div class="it-uni-chosen-row"><span class="it-uni-chosen" id="it-uni-chosen"></span><button type="button" class="it-uni-clear" id="it-uni-clear">Clear</button></div>
+      <input id="it-uni-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: NSU, BUET, Dhaka..." maxlength="40">
+      <div class="it-uni-list" id="it-uni-list" hidden></div>
+      <p class="it-note">Your university is shown only to someone from the same one.</p>
+    </div>
+    <div class="it-sec">
+      <div class="it-label-row"><span class="it-label">Interests</span><span class="it-count" id="it-count" aria-live="polite"></span></div>
+      <div class="it-pills" id="it-pills"></div>
+    </div>
+    <div class="it-btns">
+      <button type="button" class="btn btn-ghost" id="it-off" hidden>Turn off</button>
+      <button type="button" class="btn btn-primary" id="it-save" disabled>Use these interests</button>
+    </div>
+    <button type="button" class="btn btn-ghost fr-close" data-close>Close</button>
+  </dialog>
+
+  <dialog id="dlg-friends" class="fr-sheet" aria-labelledby="friends-title">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="friends-title">Your friends <span id="friends-n"></span></h2>
+    <ul class="fr-list" id="fr-list"></ul>
+    <div class="fr-empty" id="fr-empty" hidden>
+      <p><b>No friends yet.</b></p>
+      <p>Start a chat. When you and the stranger have both sent 10 messages, you can ask to stay in touch. If they say yes too, they show up here and you can chat again later.</p>
+      <p class="fr-look" id="fr-look" hidden>Looking for friends saved on this phone...</p>
+    </div>
+    <p class="fr-hint">Strangers you both chose to keep. Your friends are saved in this browser: use the same browser (not a private tab) to find them again. Names you give them stay on this phone.</p>
+    <details class="fr-backup" id="fr-backup">
+      <summary>Keep your friends safe: backup code</summary>
+      <p>Save this code somewhere private (notes, a message to yourself). On a new phone, another browser, or after clearing this browser, tap "I have a code" and type it to get your friends back.</p>
+      <div class="fr-code" id="fr-code" aria-live="polite"><button type="button" class="btn btn-ghost" id="fr-code-show">Show my code</button></div>
+      <p class="fr-code-warn">Do not share it. Anyone with this code can see and chat with your friends.</p>
+      <form class="fr-restore" id="fr-restore" autocomplete="off">
+        <label for="fr-code-in">I have a code</label>
+        <div class="fr-restore-row"><input id="fr-code-in" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-..."><button type="submit" class="btn btn-primary">Use code</button></div>
+        <p class="fr-restore-msg" id="fr-restore-msg" role="status" hidden></p>
+      </form>
+    </details>
+    <button type="button" class="btn btn-ghost fr-close" data-close>Close</button>
+  </dialog>
+
+  <!-- Saved chats (2026-12-17): kept only on this phone, never on our server, deleted after 24 hours -->
+  <dialog id="dlg-keep" class="dlg" aria-labelledby="keep-title">
+    <form method="dialog">
+      <h3 id="keep-title">Save this chat?</h3>
+      <p>It is saved <b>only on this phone</b>, never on our server, and deleted by itself after <b>24 hours</b>. The stranger is not told.</p>
+      <p class="dlg-note" id="keep-left"></p>
+      <details class="sv-how"><summary>How saving works</summary>
+        <ul>
+          <li>The messages are copied into this browser's storage on this phone. Nothing is sent to us.</li>
+          <li>Up to 5 saves a day. Each saved chat is deleted 24 hours after you save it (the next time you open the site), or when you delete it.</li>
+          <li>Anyone who uses this phone and browser can read them. Clearing your browser data also deletes them.</li>
+          <li>We still cannot read your chats: our server deletes every chat when it ends, saved or not.</li>
+        </ul>
+        <a href="/privacy#saved-chats" target="_blank" rel="noopener">Read more in our Privacy Policy</a>
+      </details>
+      <div class="dlg-buttons">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" value="keep" id="keep-ok">Save chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-saved" class="fr-sheet" aria-labelledby="saved-title">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="saved-title">Saved chats <span id="saved-n"></span></h2>
+    <ul class="sv-list" id="sv-list"></ul>
+    <p class="sv-empty" id="sv-empty" hidden>No saved chats. In a chat, open the menu (three dots) and tap <b>Save chat on this phone</b>.</p>
+    <div class="sv-view" id="sv-view" hidden>
+      <div class="sv-view-head"><button type="button" class="btn btn-ghost" id="sv-back">&lsaquo; Back</button><b id="sv-view-title"></b></div>
+      <div class="sv-msgs" id="sv-msgs"></div>
+      <div class="sv-view-btns"><button type="button" class="btn btn-ghost sv-save-last" id="sv-save-last" hidden>Save this chat</button><button type="button" class="btn btn-ghost sv-del" id="sv-del">Delete</button></div>
+    </div>
+    <p class="fr-hint" id="sv-hint">Saved only on this phone, never on our server. Each one is deleted 24 hours after you save it. <a href="/privacy#saved-chats" target="_blank" rel="noopener">How saving works</a> &middot; <button type="button" class="linkish" id="sv-del-all">Delete all</button></p>
+    <button type="button" class="btn btn-ghost fr-close" data-close>Close</button>
+  </dialog>
+
+  <dialog id="dlg-block" class="dlg" aria-labelledby="block-title">
+    <form method="dialog">
+      <h3 id="block-title">Block this stranger?</h3>
+      <p>The chat will end and you will not be matched with them again.</p>
+      <div class="dlg-buttons">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-danger" value="block">Block</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- End chat while chatting: asks first, so nobody leaves by accident -->
+  <dialog id="dlg-leave" class="dlg" aria-labelledby="leave-title">
+    <form method="dialog">
+      <h3 id="leave-title">Leave this chat?</h3>
+      <p>The other person will see that you left. To come back, you would both need to tap Talk again within a minute.</p>
+      <div class="dlg-buttons">
+        <button type="submit" class="btn btn-ghost" value="stay">Stay</button>
+        <button type="submit" class="btn btn-danger" value="leave">Leave chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- A friend invites me while I am chatting with someone else -->
+  <dialog id="dlg-invite" class="dlg" aria-labelledby="invite-title">
+    <form method="dialog">
+      <h3 id="invite-title">Friend wants to chat</h3>
+      <p id="invite-text">Your friend wants to chat with you now.</p>
+      <p class="dlg-small" id="invite-left"></p>
+      <div class="dlg-buttons">
+        <button type="submit" class="btn btn-ghost" value="later">Not now</button>
+        <button type="submit" class="btn btn-primary" value="switch">Switch to friend</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Human check (bots and AI): asked by the chat service, Cloudflare's bot check inside -->
+  <dialog id="dlg-human" class="dlg" aria-labelledby="human-title">
+    <h3 id="human-title">Quick check</h3>
+    <p id="human-text">Please confirm you are a real person. This keeps bots and AI apps out of Two Strangers.</p>
+    <div id="human-box" class="human-box"></div>
+    <p id="human-error" class="dlg-note" role="alert" hidden></p>
+    <div class="dlg-buttons">
+      <button type="button" class="btn btn-ghost" id="human-leave">Leave</button>
+    </div>
+  </dialog>
+
+  <!-- Moderator warning (shown once, on the next visit after a moderator decided a report) -->
+  <dialog id="dlg-warn" class="dlg" aria-labelledby="warn-title">
+    <form method="dialog">
+      <h3 id="warn-title">Warning from our moderators</h3>
+      <p id="warn-text"></p>
+      <p class="warn-last" id="warn-last" hidden>LAST WARNING: next time this phone may be banned permanently.</p>
+      <div class="warn-words" id="warn-words" hidden><span>Words you kept using</span><p id="warn-words-l"></p></div>
+      <div class="dlg-buttons">
+        <a class="btn btn-ghost" href="/terms#rules">Community rules</a>
+        <button type="submit" class="btn" value="ok">I understand</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-outcome" class="dlg dlg-outcome" aria-labelledby="outcome-title" aria-describedby="outcome-text">
+    <form method="dialog">
+      <div class="sup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <h3 id="outcome-title">Thank you for your report</h3>
+      <p id="outcome-text">We looked at your report and took action.</p>
+      <p class="out-note">For privacy we do not share what we did or who it was about. Reports like yours help keep Two Strangers safe.</p>
+      <div class="dlg-buttons">
+        <button type="submit" class="btn" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-support" class="dlg dlg-support" aria-labelledby="support-title" aria-describedby="support-lead">
+    <form method="dialog">
+      <div class="sup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div>
+      <h3 id="support-title">You are not alone</h3>
+      <p id="support-lead">It sounds like you are going through something really hard. You matter, and help is there for you right now.</p>
+      <ul class="sup-list">
+        <li><strong>In danger right now?</strong> Call <strong>999</strong> in Bangladesh, or your local emergency number.</li>
+        <li><strong>Kaan Pete Roi</strong> gives free, private emotional support in Bangladesh: <a href="tel:+8809612119911">+880 9612-119911</a></li>
+        <li><strong>Talk to someone you trust</strong> today: a friend, family member or teacher.</li>
+      </ul>
+      <div class="dlg-buttons sup-buttons">
+        <a class="btn sup-call" href="tel:999" autofocus>Call 999</a>
+        <a class="btn sup-kpr" href="tel:+8809612119911">Call Kaan Pete Roi</a>
+        <div class="sup-row">
+          <button type="submit" class="btn btn-ghost" value="end">End chat</button>
+          <button type="submit" class="btn btn-ghost" value="ok">I'm OK, keep chatting</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/moderation.js?v=27"></script>
+  <script src="assets/js/hub-client.js?v=20"></script>
+  <script src="assets/js/notes.js?v=3"></script>
+  <script src="assets/js/interests.js?v=2"></script>
+  <script src="assets/js/app.js?v=87"></script>
+</body>
+</html>
